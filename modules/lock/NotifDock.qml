@@ -4,10 +4,13 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
+import Caelestia.Scheme
 import Caelestia.I18n
+import Caelestia.Models
 import qs.components
 import qs.components.containers
 import qs.components.effects
+import qs.components.widgets.notifs
 import qs.services
 
 Item {
@@ -46,7 +49,7 @@ Item {
 
         height: root.expanded ? Math.max(0, Math.min(list.contentHeight + list.anchors.margins * 2, root.maxHeight - pill.implicitHeight - anchors.bottomMargin)) : 0
         radius: Tokens.rounding.extraLarge
-        color: Colours.tPalette.m3surfaceContainer
+        color: Colours.tPalette.surfaceContainer
 
         Behavior on height {
             Anim {}
@@ -62,13 +65,18 @@ Item {
             clip: true
 
             model: ScriptModel {
-                values: {
-                    const list = Notifs.notClosed.map(n => [n.appName, null]);
-                    return [...new Map(list).keys()];
-                }
+                values: [...Notifs.groups]
             }
 
-            delegate: NotifGroup {}
+            delegate: NotifGroupCard {
+                required property NotifGroup modelData
+
+                group: modelData
+                container: list
+                expanded: false
+                expandable: false
+                baseSurface: 1
+            }
 
             add: Transition {
                 Anim {
@@ -126,7 +134,7 @@ Item {
         radius: panel.radius
         color: "transparent"
         border.width: 1
-        border.color: Qt.alpha(Colours.palette.m3outlineVariant, 0.35)
+        border.color: Qt.alpha(Colours.palette.outlineVariant, 0.35)
         visible: panel.height > 0
     }
 
@@ -155,21 +163,21 @@ Item {
 
             MaterialIcon {
                 text: "notifications"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fill: 1
             }
 
             StyledText {
                 animate: true
                 text: Config.lock.hideNotifs ? Tr.tr("Unlock for notifications") : Tr.trN("%n notification", "%n notifications", root.count)
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.body.medium
             }
 
             MaterialIcon {
                 visible: root.canExpand
                 text: "expand_less"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 rotation: root.expanded ? 180 : 0
 
                 Behavior on rotation {

@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import M3Shapes
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.components.effects
@@ -25,12 +26,12 @@ StyledRect {
         return h + (h % 2); // Even so the round ends and icons center properly
     }
 
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     radius: Tokens.rounding.full
 
     // Hairline edge that warms up to the accent while typing
     border.width: 1
-    border.color: lock.pam.buffer ? Qt.alpha(Colours.palette.m3primary, 0.55) : Qt.alpha(Colours.palette.m3outlineVariant, 0.35)
+    border.color: lock.pam.buffer ? Qt.alpha(Colours.palette.primary, 0.55) : Qt.alpha(Colours.palette.outlineVariant, 0.35)
 
     Behavior on border.color {
         CAnim {}
@@ -85,7 +86,7 @@ StyledRect {
             AnimLoader {
                 anchors.centerIn: parent
                 anchors.verticalCenterOffset: sourceComponent === iconComp ? 1 : 0
-                sourceComp: root.lock.pam.passwd.active || root.lock.pam.howdy.active ? loadingComp : iconComp
+                sourceComp: root.lock.pam.passwd.active || root.lock.pam.face.active ? loadingComp : iconComp
             }
 
             Component {
@@ -97,17 +98,17 @@ StyledRect {
                         if (inputField.showPassword)
                             return "visibility";
                         if (root.lock.pam.fprint.tries >= GlobalConfig.lock.maxFprintTries) {
-                            if (root.lock.pam.howdy.canAttempt)
+                            if (root.lock.pam.face.canAttempt)
                                 return "face";
                             return "fingerprint_off";
                         }
                         if (root.lock.pam.fprint.active)
                             return "fingerprint";
-                        if (root.lock.pam.howdy.canAttempt)
+                        if (root.lock.pam.face.canAttempt)
                             return "face";
                         return "lock";
                     }
-                    color: !root.lock.pam.howdy.canAttempt && root.lock.pam.fprint.tries >= GlobalConfig.lock.maxFprintTries ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                    color: !root.lock.pam.face.canAttempt && root.lock.pam.fprint.tries >= GlobalConfig.lock.maxFprintTries ? Colours.palette.error : Colours.palette.onSurfaceVariant
                     fontStyle: Tokens.font.icon.builders.medium.scale(root.inputScale).build()
                     fill: text === "face" || text === "visibility"
 
@@ -158,7 +159,7 @@ StyledRect {
             MaterialShape {
                 anchors.fill: parent
 
-                color: root.lock.pam.buffer ? Colours.palette.m3primary : Colours.layer(Colours.palette.m3surfaceContainerHigh, 2)
+                color: root.lock.pam.buffer ? Colours.palette.primary : Colours.layer(Colours.palette.surfaceContainerHigh, 2)
                 shape: root.lock.pam.buffer ? MaterialShape.Arrow : MaterialShape.Circle
                 scale: !root.lock.pam.buffer ? 1 : mouse.pressed ? 0.6 : mouse.containsMouse ? 0.8 : 0.7
                 rotation: 90
@@ -188,7 +189,7 @@ StyledRect {
 
                 anchors.centerIn: parent
                 text: "arrow_forward"
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 fontStyle: Tokens.font.icon.builders.medium.scale(root.inputScale * 1.2).build()
                 opacity: root.lock.pam.buffer ? 0 : 1
 

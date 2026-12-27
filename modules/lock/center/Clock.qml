@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import Caelestia.Config
+import Caelestia.Scheme
 import Caelestia.I18n
 import qs.components
 import qs.components.effects
@@ -22,7 +23,7 @@ Item {
         shadowEnabled: true
         shadowBlur: 1
         blurMax: 48
-        shadowColor: Colours.palette.m3primary
+        shadowColor: Colours.palette.primary
         shadowOpacity: 0.45
         shadowVerticalOffset: 0
     }
@@ -39,7 +40,7 @@ Item {
             id: hour
 
             text: Time.hourStr
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: root.timeFont
         }
 
@@ -47,7 +48,7 @@ Item {
             id: colon
 
             text: ":"
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             font: root.timeFont
 
             // Slow breathing instead of a hard blink
@@ -70,7 +71,7 @@ Item {
 
         StyledText {
             text: Time.minuteStr
-            color: Colours.palette.m3onSurface
+            color: Colours.palette.onSurface
             font: root.timeFont
         }
     }
@@ -88,7 +89,7 @@ Item {
             }
             GradientStop {
                 position: 1
-                color: Qt.alpha(Colours.palette.m3primary, 0.75)
+                color: Qt.alpha(Colours.palette.primary, 0.75)
             }
         }
 
@@ -107,7 +108,7 @@ Item {
 
         visible: Units.twelveHourClock
         text: Time.amPmStr
-        color: Colours.palette.m3primary
+        color: Colours.palette.primary
         font: Tokens.font.clock.size(Math.max(1, Math.round(28 * root.heroScale))).weight(Font.Medium).build()
     }
 }

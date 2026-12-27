@@ -1,5 +1,6 @@
 import QtQuick
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.effects
 import qs.services
@@ -10,10 +11,10 @@ StyledRect {
     id: root
 
     property int elevation: 2
-    property color edgeColour: Qt.alpha(Colours.palette.m3outlineVariant, 0.35)
+    property color edgeColour: Qt.alpha(Colours.palette.outlineVariant, 0.35)
 
     radius: Tokens.rounding.extraLarge
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     border.width: 1
     border.color: edgeColour
 

@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import Caelestia.I18n
 import qs.components
 import qs.services
@@ -40,7 +41,7 @@ GlassCard {
             MaterialIcon {
                 animate: true
                 text: Weather.icon
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 fontStyle: Tokens.font.icon.builders.extraLarge.scale(1.4).build()
             }
 
@@ -54,7 +55,7 @@ GlassCard {
                     StyledText {
                         animate: true
                         text: Weather.temp
-                        color: Colours.palette.m3onSurface
+                        color: Colours.palette.onSurface
                         font: Tokens.font.headline.builders.medium.weight(Font.Medium).build()
                     }
 
@@ -66,7 +67,7 @@ GlassCard {
                             // TRANSLATORS: %1/%2 = today's max and min temperature, units already included
                             return Tr.tr("High %1 • Low %2").arg(Weather.formatTemp(today?.maxTempC)).arg(Weather.formatTemp(today?.minTempC));
                         }
-                        color: Colours.palette.m3outline
+                        color: Colours.palette.outline
                         font: Tokens.font.body.small
                     }
                 }
@@ -75,7 +76,7 @@ GlassCard {
                     Layout.fillWidth: true
                     animate: true
                     text: Weather.city ? `${Weather.description} · ${Weather.city}` : Weather.description
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.body.medium
                     elide: Text.ElideRight
                 }
@@ -86,7 +87,7 @@ GlassCard {
             Layout.fillWidth: true
             visible: hourly.visible
             implicitHeight: 1
-            color: Qt.alpha(Colours.palette.m3outlineVariant, 0.5)
+            color: Qt.alpha(Colours.palette.outlineVariant, 0.5)
         }
 
         RowLayout {
@@ -120,20 +121,20 @@ GlassCard {
                         StyledText {
                             Layout.alignment: Qt.AlignHCenter
                             text: slot.index === 0 ? Tr.tr("Now") : Units.twelveHourClock ? `${slot.modelData.hour % 12 || 12}${slot.modelData.hour < 12 ? "am" : "pm"}` : `${String(slot.modelData.hour).padStart(2, "0")}:00`
-                            color: Colours.palette.m3outline
+                            color: Colours.palette.outline
                             font: Tokens.font.label.small
                         }
 
                         MaterialIcon {
                             Layout.alignment: Qt.AlignHCenter
                             text: slot.modelData.icon
-                            color: Colours.palette.m3onSurfaceVariant
+                            color: Colours.palette.onSurfaceVariant
                         }
 
                         StyledText {
                             Layout.alignment: Qt.AlignHCenter
                             text: Weather.formatTemp(slot.modelData.tempC, true)
-                            color: Colours.palette.m3onSurface
+                            color: Colours.palette.onSurface
                             font: Tokens.font.body.builders.small.weight(Font.Medium).build()
                         }
                     }

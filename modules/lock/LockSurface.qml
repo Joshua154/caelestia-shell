@@ -6,6 +6,7 @@ import QtQuick.Shapes
 import Quickshell.Wayland
 import M3Shapes
 import Caelestia.Config
+import Caelestia.Scheme
 import Caelestia.Multimedia
 import Caelestia.State
 import qs.components
@@ -183,11 +184,11 @@ WlSessionLockSurface {
 
                 GradientStop {
                     position: 0
-                    color: Qt.alpha(Colours.palette.m3surface, 0.35)
+                    color: Qt.alpha(Colours.palette.surface, 0.35)
                 }
                 GradientStop {
                     position: 1
-                    color: Qt.alpha(Colours.palette.m3surface, 0.65)
+                    color: Qt.alpha(Colours.palette.surface, 0.65)
                 }
             }
         }
@@ -214,7 +215,7 @@ WlSessionLockSurface {
                     }
                     GradientStop {
                         position: 1
-                        color: Qt.alpha(Colours.palette.m3surface, 0.55)
+                        color: Qt.alpha(Colours.palette.surface, 0.55)
                     }
                 }
 
@@ -247,7 +248,7 @@ WlSessionLockSurface {
         id: content
 
         anchors.fill: parent
-        visible: Config.lock.enabled
+        visible: !Config.lock.hidden
 
         lock: root
         opacity: 0
@@ -262,7 +263,7 @@ WlSessionLockSurface {
         implicitWidth: badgeShape.implicitSize
         implicitHeight: badgeShape.implicitSize
 
-        visible: Config.lock.enabled
+        visible: !Config.lock.hidden
         rotation: 180
         scale: 0
 
@@ -272,13 +273,13 @@ WlSessionLockSurface {
             anchors.centerIn: parent
             implicitSize: lockIcon.implicitHeight + Tokens.padding.extraLarge * 4
             shape: MaterialShape.Cookie12Sided
-            color: Colours.palette.m3primaryContainer
+            color: Colours.palette.primaryContainer
 
             layer.enabled: true
             layer.effect: MultiEffect {
                 shadowEnabled: true
                 blurMax: 15
-                shadowColor: Qt.alpha(Colours.palette.m3shadow, 0.7)
+                shadowColor: Qt.alpha(Colours.palette.onSurface, 0.7)
             }
         }
 
@@ -287,7 +288,7 @@ WlSessionLockSurface {
 
             anchors.centerIn: parent
             text: root.unlocking ? "lock_open" : "lock"
-            color: Colours.palette.m3onPrimaryContainer
+            color: Colours.palette.onPrimaryContainer
             fontStyle: Tokens.font.icon.builders.extraLarge.scale(3).weight(Font.Bold).build()
         }
     }

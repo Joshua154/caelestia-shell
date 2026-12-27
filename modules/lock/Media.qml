@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.Scheme
 import Caelestia.I18n
 import qs.components
 import qs.components.controls
@@ -57,7 +58,7 @@ GlassCard {
                 StyledText {
                     animate: true
                     text: Players.active?.isPlaying ? Tr.tr("Now playing") : Tr.tr("Paused")
-                    color: Colours.palette.m3primary
+                    color: Colours.palette.primary
                     font: Tokens.font.label.builders.small.weight(Font.Medium).letterSpacing(2, true).capitalisation(Font.AllUppercase).build()
                 }
 
@@ -65,7 +66,7 @@ GlassCard {
                     Layout.fillWidth: true
                     animate: true
                     text: (Players.active?.trackTitle ?? Tr.tr("Nothing playing")) || Tr.tr("Unknown track")
-                    color: Colours.palette.m3onSurface
+                    color: Colours.palette.onSurface
                     font: Tokens.font.body.builders.large.weight(Font.Medium).build()
                     elide: Text.ElideRight
                 }
@@ -74,7 +75,7 @@ GlassCard {
                     Layout.fillWidth: true
                     animate: true
                     text: (Players.active?.trackArtist ?? Tr.tr("Try playing some music!")) || Tr.tr("Unknown artist")
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.body.small
                     elide: Text.ElideRight
                 }
@@ -100,7 +101,7 @@ GlassCard {
             Rectangle {
                 anchors.fill: parent
                 radius: Tokens.rounding.full
-                color: Qt.alpha(Colours.palette.m3outlineVariant, 0.5)
+                color: Qt.alpha(Colours.palette.outlineVariant, 0.5)
             }
 
             Rectangle {
@@ -109,7 +110,7 @@ GlassCard {
                 anchors.bottom: parent.bottom
                 width: Math.round(parent.width * root.progress)
                 radius: Tokens.rounding.full
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
             }
         }
     }

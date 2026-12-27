@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Shapes
 import Caelestia
+import Caelestia.Scheme
 import Caelestia.Config
 import qs.services
 
@@ -43,11 +44,11 @@ Item {
 
                 GradientStop {
                     position: 0
-                    color: Qt.alpha(Colours.palette.m3primary, 0.12)
+                    color: Qt.alpha(Colours.palette.primary, 0.12)
                 }
                 GradientStop {
                     position: 0.45
-                    color: Qt.alpha(Colours.palette.m3primary, 0.04)
+                    color: Qt.alpha(Colours.palette.primary, 0.04)
                 }
                 GradientStop {
                     position: 1

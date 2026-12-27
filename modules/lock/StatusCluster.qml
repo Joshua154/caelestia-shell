@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell.Bluetooth
 import Quickshell.Services.UPower
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.services
 import qs.utils
@@ -27,14 +28,14 @@ GlassCard {
         MaterialIcon {
             animate: true
             text: Nmcli.activeEthernet ? "cable" : Nmcli.active ? Icons.getNetworkIcon(Nmcli.active.strength ?? 0) : "wifi_off"
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
         }
 
         MaterialIcon {
             visible: Bluetooth.defaultAdapter?.enabled ?? false
             animate: true
             text: Bluetooth.devices.values.some(d => d.connected) ? "bluetooth_connected" : "bluetooth"
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
         }
 
         RowLayout {
@@ -44,14 +45,14 @@ GlassCard {
             MaterialIcon {
                 animate: true
                 text: Icons.getBatteryIcon(UPower.displayDevice.percentage, root.charging)
-                color: !UPower.onBattery || UPower.displayDevice.percentage > 0.2 ? Colours.palette.m3onSurfaceVariant : Colours.palette.m3error
+                color: !UPower.onBattery || UPower.displayDevice.percentage > 0.2 ? Colours.palette.onSurfaceVariant : Colours.palette.error
                 fill: 1
             }
 
             StyledText {
                 animate: true
                 text: `${Math.round(UPower.displayDevice.percentage * 100)}%`
-                color: Colours.palette.m3onSurface
+                color: Colours.palette.onSurface
                 font: Tokens.font.body.builders.medium.weight(Font.Medium).build()
             }
         }

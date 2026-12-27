@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Effects
 import M3Shapes
 import Caelestia.Config
+import Caelestia.Scheme
 import Caelestia.Multimedia
 import qs.components
 import qs.components.effects
@@ -17,7 +18,7 @@ Item {
     // Lights up the halo while biometrics are scanning
     property bool active
 
-    readonly property color bgColour: Colours.tPalette.m3surfaceContainerHighest
+    readonly property color bgColour: Colours.tPalette.surfaceContainerHighest
 
     implicitWidth: size
     implicitHeight: size
@@ -28,7 +29,7 @@ Item {
         shadowEnabled: true
         shadowBlur: 1
         blurMax: 24
-        shadowColor: Colours.palette.m3primary
+        shadowColor: Colours.palette.primary
         shadowOpacity: root.active ? 0.9 : 0.4
         shadowVerticalOffset: 0
 
@@ -64,7 +65,7 @@ Item {
         anchors.centerIn: parent
 
         text: "person"
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         fontStyle: Tokens.font.icon.size(Math.max(1, Math.round(root.size * 0.45))).build()
         visible: !pfp.ready
     }

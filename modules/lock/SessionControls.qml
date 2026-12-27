@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Caelestia.Config
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components.controls
 import qs.services
@@ -55,7 +56,7 @@ GlassCard {
         shapeMorph: true
         padding: Tokens.padding.medium
         inactiveColour: "transparent"
-        inactiveOnColour: Colours.palette.m3onSurfaceVariant
+        inactiveOnColour: Colours.palette.onSurfaceVariant
         font: Tokens.font.icon.medium
         onClicked: exec()
     }

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Caelestia
+import Caelestia.Scheme
 import Caelestia.Config
 import qs.components
 import qs.services
@@ -14,7 +15,7 @@ Item {
 
     readonly property real authScale: CUtils.clamp(heroScale, 0.85, 1.15)
     readonly property int hairlineWidth: Math.round(36 * authScale)
-    readonly property color hairlineColour: Qt.alpha(Colours.palette.m3outline, 0.6)
+    readonly property color hairlineColour: Qt.alpha(Colours.palette.outline, 0.6)
 
     implicitWidth: layout.implicitWidth
     // Reserve room for two lines of messages so nothing shifts when they appear
@@ -47,7 +48,7 @@ Item {
 
             StyledText {
                 text: Time.format("dddd, d MMMM")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.title.builders.medium.scale(root.authScale).weight(Font.Medium).letterSpacing(Math.round(3 * root.authScale), true).capitalisation(Font.AllUppercase).build()
             }
 
@@ -67,7 +68,7 @@ Item {
                 id: pfp
 
                 size: passwordInput.implicitHeight
-                active: root.lock.pam.fprint.active || root.lock.pam.howdy.active
+                active: root.lock.pam.fprint.active || root.lock.pam.face.active
             }
 
             PasswordInput {
